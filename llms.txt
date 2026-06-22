@@ -1,0 +1,47 @@
+# RRA Advisory Enterprise Design System
+
+> A Russell Reynolds–inspired React + TypeScript + TailwindCSS component library and design system
+> for executive search tooling: recruiting dashboards, candidate pipelines, leadership assessment,
+> succession planning, and client portals. Premium, restrained, high-trust, editorial. ~70
+> tokenized, accessible (WCAG AA) components built on Radix UI, CVA, lucide, TanStack Table, and
+> Recharts, with class-based dark mode.
+
+Key facts for consuming this design system:
+
+- Framework: **React 18 + TypeScript**. Styling: **TailwindCSS 3** (token-driven). Do not use other frameworks.
+- Components import from the package root (e.g. `import { Button, DataTable } from '@rra/design-system'`) or, in-repo, from `@/components`.
+- Setup requires: the Tailwind preset (`@rra/design-system/tailwind-preset`), the token stylesheet (`import '@rra/design-system/tokens.css'`), and a Radix `Tooltip.Provider` near the app root.
+- Theming uses semantic role tokens (`bg-surface`, `text-fg`, `border-border`, `bg-brand`, `ring-ring`) that flip in dark mode via a `.dark` class (toggle with the `useTheme()` hook). Prefer these over raw hex.
+- Every component accepts a `className` (merged with `cn()`); variant components expose `variant` and `size` props.
+- The `templates/`, `data/`, `App.tsx`, and `main.tsx` files are demo-only and are NOT part of the library API.
+
+## Documentation
+
+- [Documentation index](./docs/README.md): map of all guides and the component reference
+- [Getting Started](./docs/getting-started.md): install, scripts, minimal screen, required global setup
+- [Design Tokens](./docs/design-tokens.md): color (raw palette + semantic roles), typography, spacing, radius, elevation, motion
+- [Theming & Dark Mode](./docs/theming.md): semantic tokens, dark mode, re-skinning, the Tailwind preset
+- [Accessibility](./docs/accessibility.md): WCAG AA patterns, keyboard nav, focus, ARIA, contrast
+- [Packaging & Distribution](./docs/packaging.md): building the .tgz tarball and the consumer setup
+
+## Components
+
+- [Foundations](./docs/components/foundations.md): Button, IconButton, TextLink, LinkButton, Badge, Tag, Avatar, AvatarGroup, StatusDot, Divider, Tooltip, ProgressBar, Skeleton, Spinner
+- [Forms](./docs/components/forms.md): Field, Input, Textarea, Select, Combobox, MultiSelect, SearchInput, DatePicker, DateRangePicker, CurrencyInput, PercentageInput, PhoneInput, Slider, Checkbox, RadioGroup, Switch, Toggle, SegmentedControl, FileUpload (with React Hook Form + Zod integration pattern)
+- [Overlays](./docs/components/overlays.md): Modal, Drawer/SlideOver, Popover, DropdownMenu, CommandPalette (⌘K), ContextMenu
+- [Data Display](./docs/components/data-display.md): Card, MetricCard, DataTable, CompensationChart, LeadershipRadar, TrendChart, Sparkline, PipelineFunnel, Heatmap, Scorecard, BenchmarkMatrix, Timeline, ActivityFeed, ProfileCard, CompanyCard, SearchAssignmentCard
+- [Navigation](./docs/components/navigation.md): TopNav, SideNav, MegaMenu, Breadcrumbs, SectionTabs, VerticalTabs, StickySubnav
+- [Layouts](./docs/components/layouts.md): AppShell, Page, PageHeader, Section, DashboardShell, SplitView, MasterDetail, WorkspaceGrid, ReportLayout
+- [Candidate](./docs/components/candidate.md): CandidateCard, CandidateProfileHeader, ExperienceTimeline, EducationBlock, ResumeViewer, AssessmentSummary, InterviewFeedbackPanel, CompensationHistory, LeadershipCompetencyChart, SuccessionReadinessPanel
+- [Workflows](./docs/components/workflows.md): Stepper, CandidateStageTracker, ApprovalFlow, PipelineBoard, Kanban, InterviewScheduler, StakeholderReviewPanel, OfferApprovalModal
+- [Search](./docs/components/search.md): CandidateSearchBar, FilterDrawer, FilterGroup, SavedSearchDropdown, SenioritySelector, SkillsTaxonomyPicker, TalentPoolSelector, LocationRadiusSelector, BooleanSearchBuilder
+
+## Reference
+
+- [DataTable deep dive](./docs/data-table.md): the enterprise table (sorting, filtering, selection, bulk actions, column visibility/saved views, resizing, pagination, row expansion, CSV export)
+- [Page Templates](./docs/templates.md): six reference screens (Executive Search Dashboard, Search Assignment Workspace, Candidate Detail, Leadership Assessment Dashboard, Client Portal, Talent Intelligence Portal)
+
+## Optional
+
+- [Condensed full reference](./llms-full.txt): single-file condensed documentation of the whole system
+- [Agent instructions](./AGENTS.md): conventions and constraints for AI agents building with this system

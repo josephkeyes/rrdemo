@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-app
+dist-ssr
+.package
+release
+*.local
+.DS_Store
+.vite
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example

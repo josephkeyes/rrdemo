@@ -1,0 +1,176 @@
+# RRA Advisory Enterprise Design System — Condensed Full Reference
+
+A Russell Reynolds–inspired React + TypeScript + TailwindCSS design system and component library
+for executive search tooling. Premium, restrained, high-trust, editorial. ~70 tokenized,
+WCAG-AA-accessible components on Radix UI + CVA + lucide + TanStack Table + Recharts, with
+class-based dark mode. This file is a single-source condensed reference for AI agents and tools.
+
+================================================================================
+STACK & CONVENTIONS
+================================================================================
+- React 18 + TypeScript only. TailwindCSS 3 for styling (token-driven). Radix UI primitives,
+  Class Variance Authority (CVA) for variants, lucide-react icons, Framer Motion + CSS keyframes
+  for motion, TanStack Table v8 for tables, React Hook Form + Zod for forms, Recharts for charts,
+  react-day-picker + date-fns for dates.
+- Import surface: package root `@rra/design-system` (consumer) or `@/components` (in-repo).
+- Every component accepts `className` (merged via `cn()` = clsx + tailwind-merge).
+- Variant components expose `variant` and `size`. CVA maps (e.g. `buttonVariants`) are exported.
+- Interactive components are controlled: `value`/`onChange` or `open`/`onOpenChange`.
+- Use SEMANTIC tokens (bg-surface, text-fg, bg-brand, border-border, ring-ring), not raw hex,
+  so dark mode and re-skinning work automatically.
+- NOT part of the library API (demo only): src/templates/, src/data/, src/App.tsx, src/main.tsx.
+
+================================================================================
+INSTALL & SETUP (consumer project)
+================================================================================
+1. Install the package (tarball or registry):
+     npm install ./release/rra-design-system-1.0.0.tgz
+   Peers: react, react-dom (>=18). tailwindcss (>=3.4) to use the preset.
+
+2. tailwind.config.ts:
+     import rraPreset from '@rra/design-system/tailwind-preset';
+     export default {
+       presets: [rraPreset],
+       content: [
+         './src/**/*.{ts,tsx}',
+         './node_modules/@rra/design-system/dist/**/*.{js,mjs,cjs}',
+       ],
+     };
+
+3. App entry: import the token stylesheet once:
+     import '@rra/design-system/tokens.css';
+
+4. Wrap the app in a Radix Tooltip provider:
+     import * as Tooltip from '@radix-ui/react-tooltip';
+     <Tooltip.Provider delayDuration={200}><App /></Tooltip.Provider>
+
+================================================================================
+DESIGN TOKENS
+================================================================================
+COLOR — raw palette (theme-independent): primary-50..950 (institutional navy), neutral-50..900
+(warm greys), accent: gold/gold-soft/sand/sage, semantic: success/warning/error/info (+ -soft).
+COLOR — semantic roles (flip in dark mode, PREFER THESE):
+  surfaces: bg-canvas, bg-surface, bg-surface-sunken, bg-surface-raised, bg-surface-inverse
+  text:     text-fg, text-fg-muted, text-fg-subtle, text-fg-on-inverse
+  borders:  border-border, border-border-strong, border-border-inverse
+  brand:    bg-brand, bg-brand-hover, bg-brand-active, text-brand-fg
+  accent:   text-accent, bg-accent-soft ; focus: ring-ring
+TYPOGRAPHY — font-sans (Inter), font-serif (Source Serif, executive/profile only). Scale:
+  text-display-xl/lg/md, text-h1..h4, text-body-lg/body/body-sm, text-caption, .text-eyebrow (caps).
+SPACING — 8pt grid (p-1=4px ... p-32=128px). Favor wide margins / breathing room.
+RADIUS — rounded-sm(4) md(8) lg(12) xl(16) 2xl(20) pill. Minimal rounding.
+ELEVATION — shadow-sm/md/lg/xl, subtle navy-tinted.
+MOTION — duration-fast(150) base(220) slow(320); ease-standard/entrance/exit; animate-fade-in,
+  slide-up-fade, slide-in-right, accordion-down, etc.
+TS access: import { palette, spacing, radius, elevation, motion, fontSize } from the package.
+
+================================================================================
+THEMING / DARK MODE
+================================================================================
+- Class-based: toggle `.dark` on <html>. Use the useTheme() hook: { theme, setTheme, toggle };
+  persists to localStorage ('rra-theme') and syncs the class. TopNav wires this via theme/onToggleTheme.
+- Re-skin by overriding --color-* variables (in tokens.css) or scoping a theme class on a subtree.
+
+================================================================================
+COMPONENT CATALOG (import + minimal usage)
+================================================================================
+FOUNDATIONS (@/components/foundations)
+- Button: <Button variant="primary|secondary|tertiary|ghost|destructive|accent-outline" size="sm|md|lg|xl"
+    leadingIcon trailingIcon loading fullWidth>…</Button>
+- IconButton: <IconButton label="(required)" variant size loading><Icon/></IconButton>
+- TextLink / LinkButton: <TextLink href external variant="default|subtle|accent">; LinkButton shares buttonVariants.
+- Badge: <Badge variant="neutral|brand|accent|success|warning|error|info|outline" size dot>; Tag: <Tag onRemove>.
+- Avatar: <Avatar name src size="xs..2xl" shape="circle|square" status="online|away|offline">; AvatarGroup people max.
+- StatusDot: <StatusDot status="success|warning|error|info|neutral|brand" label pulse>.
+- Divider: <Divider orientation="horizontal|vertical" label>.
+- Tooltip: <Tooltip content side><trigger/></Tooltip> (needs Tooltip.Provider).
+- ProgressBar: <ProgressBar value max tone="brand|accent|success|warning|error" label showValue size>.
+- Skeleton: <Skeleton className | lines={n}>; Spinner: <Spinner size label>.
+
+FORMS (@/components/forms)
+- Field (a11y wrapper): <Field label hint error required labelAddon><Control/></Field>; wires id/aria.
+- Input: <Input leadingIcon trailingIcon addon invalid inputSize>. Textarea: <Textarea rows>.
+- SearchInput: <SearchInput value onChange loading> (controlled, clear button).
+- Select: <Select options={{value,label,disabled}[]} value onValueChange placeholder size>.
+- Combobox (single, typeahead): <Combobox options value onChange>. MultiSelect: <MultiSelect options value onChange maxVisibleTags>.
+- DatePicker: <DatePicker value onChange>; DateRangePicker: value={{from,to}}.
+- CurrencyInput / PercentageInput (number|null), PhoneInput (digits).
+- Slider: <Slider defaultValue={[a,b]} min max step showValue formatValue>.
+- Checkbox (label hint indeterminate), RadioGroup (options[{value,label,hint}]), Switch (label), Toggle (pressed onPressedChange), SegmentedControl (options value onChange).
+- FileUpload: <FileUpload files onAdd onRemove accept hint> (UploadedFile[]).
+- RHF + Zod: components are controlled → wrap with Controller; show errors via Field error; submit via handleSubmit.
+
+OVERLAYS (@/components/overlays)
+- Modal: <Modal open onOpenChange title description size="sm|md|lg|xl" footer>…</Modal> (+ ModalRoot/Trigger/Close).
+- Drawer / SlideOver: <Drawer open onOpenChange side="right|left|bottom" size title description footer>.
+- Popover: <Popover trigger align>…</Popover> or PopoverRoot/Trigger/Content.
+- DropdownMenu: DropdownMenu > Trigger/Content/Item/CheckboxItem/RadioGroup/RadioItem/Label/Separator/Sub*.
+- CommandPalette: const {open,setOpen}=useCommandPalette(); <CommandPalette open onOpenChange items={CommandItem[]}/> (⌘K).
+- ContextMenu: <ContextMenu options={{id,label,icon,destructive,separatorBefore,onSelect}[]}>{children}</ContextMenu>.
+
+DATA DISPLAY (@/components/data-display)
+- Card + CardHeader(eyebrow,title,description,action)/CardContent/CardFooter; variant="default|elevated|outline|ghost|inverse", padding, interactive.
+- MetricCard: <MetricCard label value delta invertDelta icon chart footnote>.
+- DataTable: <DataTable data columns(ColumnDef[]) storageKey enableSelection enableGlobalFilter enableColumnVisibility
+    enablePagination pageSize renderSubRow bulkActions(selected,clear) onRowClick toolbar emptyState density="comfortable|compact"/>.
+    Features: sort, filter, select+bulk, column visibility persisted as saved views, resize, paginate, expand, CSV export.
+- Charts: CompensationChart(data), LeadershipRadar(data), TrendChart(data,dataKeys), Sparkline(data,tone).
+- PipelineFunnel(stages[{label,count}]); Heatmap(rows,columns,values[][],formatValue); Scorecard(criteria[{label,score,weight,note}]); BenchmarkMatrix(competencies).
+- Timeline(items[{id,title,subtitle,meta,tone,icon}]); ActivityFeed(items: ActivityItem[]).
+- Domain cards: ProfileCard, CompanyCard, SearchAssignmentCard(mandate: SearchMandate).
+
+NAVIGATION (@/components/navigation)
+- TopNav(user, theme, onToggleTheme, notificationCount, onToggleSidebar, onOpenCommand); Wordmark(inverse).
+- SideNav(sections: NavSection[], activeId, collapsed, footer); NavItem{id,label,icon,badge,href,onClick}.
+- MegaMenu(trigger, columns, featured); Breadcrumbs(items[{label,href}]).
+- SectionTabs(defaultValue, appearance="underline|pill", items[{value,label,count}]) + TabsContent; VerticalTabs.
+- StickySubnav(items, activeId, onSelect, actions).
+
+LAYOUTS (@/components/layouts)
+- AppShell(topNav, sideNav){children}.
+- Page(width="full|content|reading"); PageHeader(eyebrow,title,description,breadcrumbs,actions,tabs); Section(eyebrow,title,actions).
+- DashboardShell(...PageHeader props, filterBar){children}.
+- SplitView(leftWidth="sm|md|lg", left, right); MasterDetail(list, detail, detailOpenOnMobile).
+- WorkspaceGrid(columns=2|3|4|12, gap="sm|md|lg"); ReportLayout(title, subtitle, meta, toc).
+
+CANDIDATE (@/components/candidate)
+- CandidateCard(candidate, compact, selected, onClick); CandidateProfileHeader(candidate, actions).
+- ExperienceTimeline(entries), EducationBlock(entries), ResumeViewer(fileName,onDownload), AssessmentSummary(criteria),
+  InterviewFeedbackPanel(feedback[{interviewer,role,recommendation:'advance|hold|pass',rating,comment,date}]),
+  CompensationHistory(records: CompensationRecord[]), LeadershipCompetencyChart(data: CompetencyScore[]),
+  SuccessionReadinessPanel(readiness:'ready-now|ready-1-2|ready-3-5|emerging', potential, riskOfLoss:'low|medium|high', notes).
+
+WORKFLOWS (@/components/workflows)
+- Stepper(currentStep, orientation, onStepClick, steps[{id,label,description}]).
+- CandidateStageTracker(currentStage, onStageClick); ApprovalFlow(steps[{approver,role,status:'approved|pending|rejected|waiting',date}]).
+- PipelineBoard(candidates, onMove, onCardClick); Kanban(columns, getId, renderCard, onMove).
+- InterviewScheduler(interviews: Interview[], slots, onSchedule).
+- StakeholderReviewPanel(votes[{name,role,vote:'endorse|neutral|object|pending',comment}]).
+- OfferApprovalModal(open, onOpenChange, candidateName, role, compensation{base,bonus,equity}, approvals, onApprove, onReject).
+
+SEARCH (@/components/search)
+- CandidateSearchBar(value, onChange, onOpenFilters, activeFilterCount, savedSearch).
+- FilterDrawer(open, onOpenChange, onApply, onClear){FilterGroup(label){controls}}.
+- SavedSearchDropdown(searches, onSelect, onSaveCurrent); SenioritySelector(value, onChange).
+- SkillsTaxonomyPicker(options, value, onChange); TalentPoolSelector(pools, value, onChange).
+- LocationRadiusSelector(location, onLocationChange, radius, onRadiusChange).
+- BooleanSearchBuilder(clauses: BooleanClause[{id,operator:'AND|OR|NOT',field,value}], onChange).
+
+HOOKS & UTILS
+- useTheme, useLocalStorage, useDebouncedValue, useClickOutside, useMediaQuery.
+- cn(...classes); format helpers: formatCurrency, formatCompactCurrency, formatPercent, formatNumber,
+  formatDate, formatRelativeTime, getInitials.
+
+================================================================================
+PAGE TEMPLATES (reference compositions, demo-only)
+================================================================================
+Executive Search Dashboard, Search Assignment Workspace, Candidate Detail, Leadership Assessment
+Dashboard, Client Portal, Talent Intelligence Portal, plus a live Design System showcase. These
+demonstrate composition; copy and swap mock data for real data.
+
+================================================================================
+ACCESSIBILITY (WCAG AA)
+================================================================================
+Keyboard nav + focus trapping via Radix; single :focus-visible ring; IconButton requires label;
+Field wires label/hint/error via aria-describedby/aria-invalid; status is never color-only
+(always paired with icon/text); contrast targets met in light and dark; respect prefers-reduced-motion.

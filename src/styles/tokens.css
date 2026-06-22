@@ -1,0 +1,95 @@
+/**
+ * Semantic role tokens as CSS variables.
+ * These map raw palette values to UI roles and flip for dark mode, enabling
+ * tokenized theming without touching component code.
+ */
+
+:root {
+  /* Surfaces */
+  --color-canvas: #fafaf8; /* page background */
+  --color-surface: #ffffff; /* cards, panels */
+  --color-surface-raised: #ffffff; /* popovers, menus */
+  --color-surface-sunken: #f4f4f0; /* wells, table headers */
+  --color-surface-inverse: #10203b; /* navy panels, top nav */
+
+  /* Foreground / text */
+  --color-fg: #242421; /* primary text */
+  --color-fg-muted: #56564f; /* secondary text */
+  --color-fg-subtle: #73736b; /* tertiary / meta */
+  --color-fg-onInverse: #f4f4f0; /* text on navy */
+  --color-fg-onInverse-muted: #94b5d3;
+
+  /* Borders */
+  --color-border: #e8e8e2;
+  --color-border-strong: #d6d6cf;
+  --color-border-inverse: #204978;
+
+  /* Brand */
+  --color-primary: #10203b;
+  --color-primary-hover: #17345a;
+  --color-primary-active: #0b1526;
+  --color-primary-fg: #ffffff;
+
+  /* Accent */
+  --color-accent: #b89b5e;
+  --color-accent-soft: #d8cbb1;
+
+  /* Focus ring */
+  --color-ring: #2b5f93;
+
+  /* Semantic */
+  --color-success: #2f6b4f;
+  --color-success-soft: #e3eee8;
+  --color-warning: #a06b1a;
+  --color-warning-soft: #f5ecdc;
+  --color-error: #8a2d2d;
+  --color-error-soft: #f3e2e2;
+  --color-info: #1d4e89;
+  --color-info-soft: #e1eaf3;
+
+  /* Overlay scrim */
+  --color-scrim: rgba(11, 21, 38, 0.55);
+
+  color-scheme: light;
+}
+
+.dark {
+  --color-canvas: #0b1526;
+  --color-surface: #10203b;
+  --color-surface-raised: #17345a;
+  --color-surface-sunken: #0b1526;
+  --color-surface-inverse: #0b1526;
+
+  --color-fg: #f4f4f0;
+  --color-fg-muted: #c2d5e6;
+  --color-fg-subtle: #94b5d3;
+  --color-fg-onInverse: #f4f4f0;
+  --color-fg-onInverse-muted: #94b5d3;
+
+  --color-border: #204978;
+  --color-border-strong: #2b5f93;
+  --color-border-inverse: #2b5f93;
+
+  --color-primary: #6092be;
+  --color-primary-hover: #94b5d3;
+  --color-primary-active: #c2d5e6;
+  --color-primary-fg: #0b1526;
+
+  --color-accent: #d8c79a;
+  --color-accent-soft: #56564f;
+
+  --color-ring: #6092be;
+
+  --color-success: #5e9b7d;
+  --color-success-soft: #1a3329;
+  --color-warning: #c79a4f;
+  --color-warning-soft: #33280f;
+  --color-error: #c06464;
+  --color-error-soft: #331616;
+  --color-info: #6092be;
+  --color-info-soft: #15263d;
+
+  --color-scrim: rgba(0, 0, 0, 0.65);
+
+  color-scheme: dark;
+}
